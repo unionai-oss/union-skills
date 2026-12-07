@@ -51,7 +51,7 @@ around that — clipboard straight to a file, contents never rendered — and sa
 | [`union-connect-cluster`](plugins/union/skills/union-connect-cluster/SKILL.md) | Create the cluster pool, register the cluster, install the `dp-agent` Helm release, and wait while Union.ai installs the data plane through it. |
 | [`union-debug-cluster`](plugins/union/skills/union-debug-cluster/SKILL.md) | Diagnose a cluster that is unhealthy or stuck: agent not connecting, data plane never arriving, IRSA trust mismatches, S3/ECR denials, Auto Mode not scheduling, Metrics Server collisions, missing bucket CORS. Ships a read-only snapshot script. |
 | [`union-sdk-plugin`](plugins/union/skills/union-sdk-plugin/SKILL.md) | Author workflows with the Union SDK plugin, `flyteplugins.union`: persistent mountable Volumes, artifact factories, run forking and ssh-into-task debug, and remote control-plane objects (API keys, clusters, queues, metrics, system logs). |
-| [`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) | Called only as `/union-automation-companion`. For people moving automations from Automation Anywhere, Power Automate or Copilot Studio: talks in their words, explains what each bot, flow or agent is on Union.ai, and builds it with Flyte 2 only when they ask. |
+| [`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) | For people moving automations from Automation Anywhere, Power Automate or Copilot Studio: talks in their words, explains what each bot, flow or agent is on Union.ai, and builds it with Flyte 2 only when they ask. |
 
 Reference pages that skills link to at runtime:
 

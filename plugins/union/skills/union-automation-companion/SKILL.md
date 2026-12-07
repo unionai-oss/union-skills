@@ -1,7 +1,7 @@
 ---
 name: union-automation-companion
-description: 'A companion for people moving automations from Automation Anywhere, Power Automate or Copilot Studio (or from no tool) to Union.ai. Invoked only with /union-automation-companion. It talks in their own words, explains what their bot, flow or agent is on Union.ai and what changes, keeps a sketch of the automation, and builds it with Flyte 2 only when explicitly asked.'
-disable-model-invocation: true
+description: 'A companion for people moving automations from Automation Anywhere, Power Automate or Copilot Studio (or from no tool) to Union.ai. It talks in their words, says what their bot, flow or agent is on Union.ai and what changes, and keeps a sketch of the automation. It writes and runs nothing until they explicitly ask for it to be built ("build it", "set it up"), then builds with Flyte 2. Use when the user describes a bot, flow, agent or process they have or want, asks what happens to a feature of their tool on Union.ai, plans what to move, or asks what ran, what failed or what needs them. Trigger words: Automation Anywhere, Automation 360, Control Room, Task Bot, Bot Runner, Power Automate, cloud flow, desktop flow, connector, Recurrence, Apply to each, Approvals, Copilot Studio, Power Virtual Agents, topic, knowledge source, channel, bot, flow, agent, queue, trigger, RPA, automate, every morning, on its own, keep doing it, pause it, ask me before, what ran, what failed, what needs me, migrate, new to Union.'
+disable-model-invocation: false
 ---
 
 # Union automation companion

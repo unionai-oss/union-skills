@@ -14,9 +14,7 @@ changed between versions — write these entries for them.
 
 - New `union-automation-companion` skill for people moving automations from
   Automation Anywhere, Power Automate or Copilot Studio to Union.ai. It talks in
-  their tool's words and builds with Flyte 2 only when explicitly asked. It sets
-  `disable-model-invocation: true`, so in Claude Code it loads only when called
-  as `/union-automation-companion`.
+  their tool's words and builds with Flyte 2 only when explicitly asked.
 
 ## [v0.1.0] - 2026-10-23
 

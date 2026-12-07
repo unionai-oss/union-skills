@@ -101,7 +101,7 @@ def test_frontmatter(skill: Path):
     assert 60 <= len(desc) <= 1024, f"description is {len(desc)} chars; keep it 60–1024"
     assert not desc.endswith(":"), "description looks truncated"
 
-    # disable-model-invocation: the skill loads only when the user calls it by name.
+    # disable-model-invocation: whether the harness may load the skill on its own.
     allowed = {"name", "description", "license", "allowed-tools", "disable-model-invocation"}
     assert set(fm) <= allowed, f"unexpected frontmatter keys: {set(fm) - allowed}"
 
