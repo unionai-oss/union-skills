@@ -690,8 +690,8 @@ if __name__ == "__main__":
 ```
 
 ```bash
-flyte get condition <run-name>                              # shows the paused step; note the Action column
-flyte signal condition <run-name> <action> true             # approve (false = reject)
+flyte get condition "<run-name>"                            # shows the paused step; note the Action column
+flyte signal condition "<run-name>" "<action>" true         # approve (false = reject)
 ```
 
 If rejected, the tool does not run and the agent is told so; it then answers that the request was
@@ -758,7 +758,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
-flyte signal condition <run-name> <action> "We released the hold; SO-1002 ships tomorrow."
+flyte signal condition "<run-name>" "<action>" "We released the hold; SO-1002 ships tomorrow."
 ```
 
 Always set a `timeout` and decide what happens when nobody answers. While a run waits, its
@@ -935,7 +935,7 @@ curl --compressed -X POST "<endpoint>/run-task/<domain>/<project>/supplier_inbox
 The path is `/run-task/{domain}/{project}/{task}` and the body is the task's inputs. The caller
 must send a valid Union credential even with `requires_auth=False`; for a system (not a person)
 that is an API key which a Union administrator issues. To try it yourself without a key, run
-`flyte proxy app supplier-inbox-webhook --port 8600` (needs `uv add aiohttp`) and POST to `http://localhost:8600/...`.
+`flyte proxy app supplier-inbox-webhook --port 8600` (needs `uv add aiohttp`) and POST to `http://127.0.0.1:8600/...`.
 Stop and remove the endpoint with `flyte update app supplier-inbox-webhook --deactivate --wait`
 then `flyte delete app supplier-inbox-webhook`.
 
@@ -1098,11 +1098,11 @@ Check the deployed page yourself before handing over the link (the user cannot s
 
 ```bash
 flyte proxy app order-helper-chat --port 8611 &     # a local door into the page, signed in as you; pick a free port
-curl --compressed -X POST http://localhost:8611/api/chat -H "Content-Type: application/json" \
+curl --compressed -X POST http://127.0.0.1:8611/api/chat -H "Content-Type: application/json" \
   -d '{"message": "Where is order SO-1001?", "history": []}'     # answer is in "summary"; allow 30 seconds
 ```
 
-Wait until `http://localhost:8611/` returns the page before posting (a new app needs a minute to
+Wait until `http://127.0.0.1:8611/` returns the page before posting (a new app needs a minute to
 start), keep `--compressed` (answers are gzip-compressed), and stop the proxy afterwards.
 
 Faster tool calls (only if the user asks): keep the agent task in its own environment and move

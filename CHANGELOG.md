@@ -8,6 +8,16 @@ automated reads this file: `publish.yml` builds the GitHub release notes from
 commits with `--generate-notes`. So this is the only place a reader can see what
 changed between versions — write these entries for them.
 
+## [Unreleased]
+
+### Added
+
+- New `union-automation-companion` skill for people moving automations from
+  Automation Anywhere, Power Automate or Copilot Studio to Union.ai. It talks in
+  their tool's words and builds with Flyte 2 only when explicitly asked. It sets
+  `disable-model-invocation: true`, so in Claude Code it loads only when called
+  as `/union-automation-companion`.
+
 ## [v0.1.0] - 2026-10-23
 
 A minor release — the first skill that is not part of the AWS self-serve flow.

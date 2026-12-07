@@ -9,9 +9,9 @@ How to run any of them (replace the file and function name):
 ```bash
 flyte run --local order_check.py order_check --region Southeast     # on the laptop
 flyte run order_check.py order_check --region Southeast             # on Union; prints the run link
-flyte get run <run-name>                                            # status
-flyte get logs <run-name>                                           # output of the main function
-flyte get action <run-name>                                         # every step and its status
+flyte get run "<run-name>"                                          # status
+flyte get logs "<run-name>"                                         # output of the main function
+flyte get action "<run-name>"                                       # every step and its status
 ```
 
 Contents: 1 Task Bot with inputs, outputs and child bots · 2 Schedule, or start from another system ·
@@ -649,7 +649,7 @@ async def month_end(period: str = "2026-11") -> str:
 
 ```bash
 flyte run month_end.py month_end                       # fails at post_to_ledger; note the run name
-flyte rerun <run-name> --recover -e LEDGER_UP=1        # steps 1 and 2 show as RECOVERED, step 3 runs
+flyte rerun "<run-name>" --recover -e LEDGER_UP=1      # steps 1 and 2 show as RECOVERED, step 3 runs
 ```
 
 `-e LEDGER_UP=1` only stands in for "the ledger is back"; with a real system you just rerun.
@@ -739,8 +739,8 @@ async def payment_approval(
 ```bash
 flyte run payment_approval.py payment_approval            # runs step 1, then waits
 flyte get run --paused-only                               # which runs are waiting for someone
-flyte get condition <run-name>                            # the open question and its action name
-flyte signal condition <run-name> <action-name> true      # approve (false to reject)
+flyte get condition "<run-name>"                          # the open question and its action name
+flyte signal condition "<run-name>" "<action-name>" true  # approve (false to reject)
 ```
 
 Run locally, the question is asked in the terminal. There is no task inbox, no assignment to a
@@ -838,8 +838,8 @@ async def invoice_intake(include_total: bool = True) -> str:
 ```bash
 flyte run --local documents.py invoice_intake                 # every field is found, no pause
 flyte run documents.py invoice_intake --no-include_total      # total is missing: the run waits for a person
-flyte get condition <run-name>
-flyte signal condition <run-name> <action-name> "18,400.00"
+flyte get condition "<run-name>"
+flyte signal condition "<run-name>" "<action-name>" "18,400.00"
 ```
 
 Scanned images need a text-recognition library or service in the reading step; this example reads

@@ -64,8 +64,8 @@ async def supplier_totals() -> str:
 ```bash
 flyte run --local supplier_totals.py supplier_totals    # on this computer
 flyte run supplier_totals.py supplier_totals            # on Union: prints "Created Run: <name>" and the link
-flyte get run <name>                                    # has it finished?
-flyte get logs <name>                                   # what the automation printed
+flyte get run "<name>"                                  # has it finished?
+flyte get logs "<name>"                                 # what the automation printed
 ```
 
 Rules that keep it correct:
@@ -266,8 +266,8 @@ person what happens when nobody answers; the safe default is "do not do it".
 
 ```bash
 flyte get run --paused-only                              # runs waiting for a person
-flyte get condition <run>                                # the open question and its action name
-flyte signal condition <run> <action-name> true          # yes (false for no)
+flyte get condition "<run>"                              # the open question and its action name
+flyte signal condition "<run>" "<action-name>" true      # yes (false for no)
 ```
 
 Answer an approval yourself only when the person tells you to, for that run. There is no inbox and
@@ -346,8 +346,8 @@ leave out runs that failed but ran fine on a later try unless they ask.
 ## "Why did it fail?" and "fix it and carry on"
 
 ```bash
-flyte get action <run>                # the steps and which one failed
-flyte get logs <run> <action-name>    # that step's output and error
+flyte get action "<run>"              # the steps and which one failed
+flyte get logs "<run>" "<action-name>"    # that step's output and error
 ```
 
 Say which step broke and why, in two sentences, with the link. Then:

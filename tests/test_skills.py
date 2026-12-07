@@ -101,9 +101,9 @@ def test_frontmatter(skill: Path):
     assert 60 <= len(desc) <= 1024, f"description is {len(desc)} chars; keep it 60–1024"
     assert not desc.endswith(":"), "description looks truncated"
 
-    assert set(fm) <= {"name", "description", "license", "allowed-tools"}, (
-        f"unexpected frontmatter keys: {set(fm) - {'name', 'description'}}"
-    )
+    # disable-model-invocation: the skill loads only when the user calls it by name.
+    allowed = {"name", "description", "license", "allowed-tools", "disable-model-invocation"}
+    assert set(fm) <= allowed, f"unexpected frontmatter keys: {set(fm) - allowed}"
 
 
 @pytest.mark.parametrize("skill", skill_dirs(), ids=skill_names())

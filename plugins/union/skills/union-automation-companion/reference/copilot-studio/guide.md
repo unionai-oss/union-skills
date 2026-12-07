@@ -216,7 +216,7 @@ Run it:
 ```bash
 flyte run --local order_helper.py look_up_order --order_id SO-1001   # locally: each tool on its own
 python order_helper.py              # on Union with the real model; prints the run link and the answer
-flyte get logs <run-name>           # if something fails, read the logs yourself
+flyte get logs "<run-name>"         # if something fails, read the logs yourself
 ```
 
 Rules that keep this working:

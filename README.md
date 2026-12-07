@@ -51,6 +51,7 @@ around that — clipboard straight to a file, contents never rendered — and sa
 | [`union-connect-cluster`](plugins/union/skills/union-connect-cluster/SKILL.md) | Create the cluster pool, register the cluster, install the `dp-agent` Helm release, and wait while Union.ai installs the data plane through it. |
 | [`union-debug-cluster`](plugins/union/skills/union-debug-cluster/SKILL.md) | Diagnose a cluster that is unhealthy or stuck: agent not connecting, data plane never arriving, IRSA trust mismatches, S3/ECR denials, Auto Mode not scheduling, Metrics Server collisions, missing bucket CORS. Ships a read-only snapshot script. |
 | [`union-sdk-plugin`](plugins/union/skills/union-sdk-plugin/SKILL.md) | Author workflows with the Union SDK plugin, `flyteplugins.union`: persistent mountable Volumes, artifact factories, run forking and ssh-into-task debug, and remote control-plane objects (API keys, clusters, queues, metrics, system logs). |
+| [`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) | Called only as `/union-automation-companion`. For people moving automations from Automation Anywhere, Power Automate or Copilot Studio: talks in their words, explains what each bot, flow or agent is on Union.ai, and builds it with Flyte 2 only when they ask. |
 
 Reference pages that skills link to at runtime:
 
@@ -106,26 +107,6 @@ naming both the skills directory and `.mcp.json`.
 `package.json` declares `pi.skills`, so pi reads `plugins/union/skills` from a checkout, and
 `bin/cli.mjs` from the npm package once that is published.
 
-## Automation companion (separate plugin)
-
-A second plugin in this marketplace, for people who know automation from **Automation
-Anywhere**, **Power Automate** or **Copilot Studio** and are moving that work to Union.ai. It is
-one skill,
-[`union-automation-companion`](plugins/automation-companion/skills/union-automation-companion/SKILL.md):
-they describe a bot, flow or agent in the words of their tool, and it says what that is on
-Union.ai, what changes and what has no counterpart. It writes and runs nothing until they ask
-for it to be built; then it builds with Flyte 2 and reports back in their words.
-
-It is installed on its own and is not included in the `union` plugin or in
-`union-skills install`:
-
-```
-/plugin marketplace add unionai-oss/union-skills
-/plugin install automation-companion@union-skills
-```
-
-See [`plugins/automation-companion/README.md`](plugins/automation-companion/README.md).
-
 ## MCP servers
 
 `install` writes skills only — they are inert markdown. The bundled MCP servers are live
@@ -169,7 +150,6 @@ copy-paste stay consistent.
 
 ```
 plugins/union/            the single source of truth — manifests, .mcp.json, skills/
-plugins/automation-companion/  separate marketplace-only plugin, not packaged
 packaging/                generates the PyPI and npm trees from it
   templates/cli.py        the Python installer CLI  } two implementations of one
   templates/cli.mjs       the Node installer CLI     } contract; verify.py diffs them
