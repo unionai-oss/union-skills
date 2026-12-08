@@ -106,6 +106,26 @@ naming both the skills directory and `.mcp.json`.
 `package.json` declares `pi.skills`, so pi reads `plugins/union/skills` from a checkout, and
 `bin/cli.mjs` from the npm package once that is published.
 
+## Automation companion (separate plugin)
+
+A second plugin in this marketplace, for people who know automation from **Automation
+Anywhere**, **Power Automate** or **Copilot Studio** and are moving that work to Union.ai. It is
+one skill,
+[`union-automation-companion`](plugins/automation-companion/skills/union-automation-companion/SKILL.md):
+they describe a bot, flow or agent in the words of their tool, and it says what that is on
+Union.ai, what changes and what has no counterpart. It writes and runs nothing until they ask
+for it to be built; then it builds with Flyte 2 and reports back in their words.
+
+It is installed on its own and is not included in the `union` plugin or in
+`union-skills install`:
+
+```
+/plugin marketplace add unionai-oss/union-skills
+/plugin install automation-companion@union-skills
+```
+
+See [`plugins/automation-companion/README.md`](plugins/automation-companion/README.md).
+
 ## MCP servers
 
 `install` writes skills only — they are inert markdown. The bundled MCP servers are live
@@ -149,6 +169,7 @@ copy-paste stay consistent.
 
 ```
 plugins/union/            the single source of truth — manifests, .mcp.json, skills/
+plugins/automation-companion/  separate marketplace-only plugin, not packaged
 packaging/                generates the PyPI and npm trees from it
   templates/cli.py        the Python installer CLI  } two implementations of one
   templates/cli.mjs       the Node installer CLI     } contract; verify.py diffs them
