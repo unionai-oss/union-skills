@@ -29,6 +29,21 @@ The person needs the `flyte` CLI and a configuration for their Union organizatio
 The `flyte-cluster` and `flyte-docs` MCP servers, which come with the `union` plugin in this
 repo, are optional: with them the skill reads runs and checks Union facts through the servers.
 
+## Using it
+
+Start your agent and talk. The skill loads when you use your tool's words (Task Bot, cloud flow,
+topic, …) or describe work that should run on its own; to be sure, call it as
+`/union-automation-companion`.
+
+| You say | What happens |
+|---|---|
+| "We have a Task Bot that picks up work items from a queue every night…" | It says the bot back as steps, shows the sketch and names the gaps. Nothing is built. |
+| "What happens to 'When a new email arrives' and approvals in Teams?" | A straight answer on what changes. |
+| "Can you build this in Union?" | Treated as a question: yes or no, the sketch, and the offer to build. |
+| "Build it" | It builds, runs once with sample data where a system is not reachable, and gives the result and the link to the run. |
+| "Keep doing it", "pause it" | The schedule is switched on or paused, only when you say so. |
+| "What ran, what failed, what needs me?" | Three short lists, led by what is waiting on you. |
+
 ## What is inside
 
 ```

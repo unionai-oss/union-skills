@@ -9,6 +9,10 @@ debug a data plane that will not come up. A separate authoring skill,
 extensions (`flyteplugins.union`): Volumes, factories, run forking and ssh-into-task
 debug, and the remote control-plane objects.
 
+A second, separately installed plugin,
+[`automation-companion`](plugins/automation-companion/README.md), is for people moving
+automations from Automation Anywhere, Power Automate or Copilot Studio to Union.ai.
+
 ```bash
 uvx union-skills install        # copy the skills into whichever harness you use
 ```
@@ -58,6 +62,15 @@ Reference pages that skills link to at runtime:
 - [`union-provision-aws/references/iam-policies.md`](plugins/union/skills/union-provision-aws/references/iam-policies.md) — what the wildcard IRSA trust actually grants, and how to narrow it after the install.
 - [`union-provision-aws/references/teardown.md`](plugins/union/skills/union-provision-aws/references/teardown.md) — full cleanup, in the order it has to happen.
 
+### Automation companion (separate plugin)
+
+| Skill | What it does |
+|---|---|
+| [`union-automation-companion`](plugins/automation-companion/skills/union-automation-companion/SKILL.md) | For people who know automation from Automation Anywhere, Power Automate or Copilot Studio (or from no tool). They describe a bot, flow or agent in their tool's words; it says what that is on Union.ai, what changes and what has no counterpart, and keeps a sketch of the automation. It writes and runs nothing until they ask for it to be built, then builds with Flyte 2 and reports back in their words. Loads on its own from the tool's vocabulary, or call it as `/union-automation-companion`. |
+
+It is not part of the `union` plugin or of `union-skills install`; install it as a plugin
+(below). Its per-tool knowledge sits in `reference/<tool>/` and is read only when needed.
+
 ## Install
 
 ### pip / uvx (any harness)
@@ -92,6 +105,16 @@ Or `pip install union-skills` and drop the `uvx`.
 
 This installs the whole plugin, including the MCP servers below.
 
+The automation companion is a second plugin in the same marketplace, installed on its own:
+
+```
+/plugin install automation-companion@union-skills
+```
+
+It needs the `flyte` CLI signed in to your Union.ai organization; the MCP servers from the
+`union` plugin are optional. For a harness without plugins, copy
+`plugins/automation-companion/skills/union-automation-companion` into its skills directory.
+
 ### Codex
 
 ```bash
@@ -105,26 +128,6 @@ naming both the skills directory and `.mcp.json`.
 
 `package.json` declares `pi.skills`, so pi reads `plugins/union/skills` from a checkout, and
 `bin/cli.mjs` from the npm package once that is published.
-
-## Automation companion (separate plugin)
-
-A second plugin in this marketplace, for people who know automation from **Automation
-Anywhere**, **Power Automate** or **Copilot Studio** and are moving that work to Union.ai. It is
-one skill,
-[`union-automation-companion`](plugins/automation-companion/skills/union-automation-companion/SKILL.md):
-they describe a bot, flow or agent in the words of their tool, and it says what that is on
-Union.ai, what changes and what has no counterpart. It writes and runs nothing until they ask
-for it to be built; then it builds with Flyte 2 and reports back in their words.
-
-It is installed on its own and is not included in the `union` plugin or in
-`union-skills install`:
-
-```
-/plugin marketplace add unionai-oss/union-skills
-/plugin install automation-companion@union-skills
-```
-
-See [`plugins/automation-companion/README.md`](plugins/automation-companion/README.md).
 
 ## MCP servers
 
@@ -169,7 +172,8 @@ copy-paste stay consistent.
 
 ```
 plugins/union/            the single source of truth — manifests, .mcp.json, skills/
-plugins/automation-companion/  separate marketplace-only plugin, not packaged
+plugins/automation-companion/
+                          separate plugin installed on its own; not packaged or tested here
 packaging/                generates the PyPI and npm trees from it
   templates/cli.py        the Python installer CLI  } two implementations of one
   templates/cli.mjs       the Node installer CLI     } contract; verify.py diffs them
