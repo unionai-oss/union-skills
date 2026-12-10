@@ -9,9 +9,9 @@ debug a data plane that will not come up. A separate authoring skill,
 extensions (`flyteplugins.union`): Volumes, factories, run forking and ssh-into-task
 debug, and the remote control-plane objects.
 
-A second, separately installed plugin,
-[`automation-companion`](plugins/automation-companion/README.md), is for people moving
-automations from Automation Anywhere, Power Automate or Copilot Studio to Union.ai.
+[`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) is
+for people moving automations from Automation Anywhere, Power Automate or Copilot Studio to
+Union.ai.
 
 ```bash
 uvx union-skills install        # copy the skills into whichever harness you use
@@ -55,21 +55,13 @@ around that — clipboard straight to a file, contents never rendered — and sa
 | [`union-connect-cluster`](plugins/union/skills/union-connect-cluster/SKILL.md) | Create the cluster pool, register the cluster, install the `dp-agent` Helm release, and wait while Union.ai installs the data plane through it. |
 | [`union-debug-cluster`](plugins/union/skills/union-debug-cluster/SKILL.md) | Diagnose a cluster that is unhealthy or stuck: agent not connecting, data plane never arriving, IRSA trust mismatches, S3/ECR denials, Auto Mode not scheduling, Metrics Server collisions, missing bucket CORS. Ships a read-only snapshot script. |
 | [`union-sdk-plugin`](plugins/union/skills/union-sdk-plugin/SKILL.md) | Author workflows with the Union SDK plugin, `flyteplugins.union`: persistent mountable Volumes, artifact factories, run forking and ssh-into-task debug, and remote control-plane objects (API keys, clusters, queues, metrics, system logs). |
+| [`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) | For people who know automation from Automation Anywhere, Power Automate or Copilot Studio (or from no tool). They describe a bot, flow or agent in their tool's words; it says what that is on Union.ai, what changes and what has no counterpart, and keeps a sketch of the automation. It writes and runs nothing until they ask for it to be built, then builds with Flyte 2 and reports back in their words. |
 
 Reference pages that skills link to at runtime:
 
 - [`union-provision-aws/references/existing-resources.md`](plugins/union/skills/union-provision-aws/references/existing-resources.md) — conformance checklist for AWS resources you already have.
 - [`union-provision-aws/references/iam-policies.md`](plugins/union/skills/union-provision-aws/references/iam-policies.md) — what the wildcard IRSA trust actually grants, and how to narrow it after the install.
 - [`union-provision-aws/references/teardown.md`](plugins/union/skills/union-provision-aws/references/teardown.md) — full cleanup, in the order it has to happen.
-
-### Automation companion (separate plugin)
-
-| Skill | What it does |
-|---|---|
-| [`union-automation-companion`](plugins/automation-companion/skills/union-automation-companion/SKILL.md) | For people who know automation from Automation Anywhere, Power Automate or Copilot Studio (or from no tool). They describe a bot, flow or agent in their tool's words; it says what that is on Union.ai, what changes and what has no counterpart, and keeps a sketch of the automation. It writes and runs nothing until they ask for it to be built, then builds with Flyte 2 and reports back in their words. Loads on its own from the tool's vocabulary, or call it as `/union-automation-companion`. |
-
-It is not part of the `union` plugin or of `union-skills install`; install it as a plugin
-(below). Its per-tool knowledge sits in `reference/<tool>/` and is read only when needed.
 
 ## Install
 
@@ -104,16 +96,6 @@ Or `pip install union-skills` and drop the `uvx`.
 ```
 
 This installs the whole plugin, including the MCP servers below.
-
-The automation companion is a second plugin in the same marketplace, installed on its own:
-
-```
-/plugin install automation-companion@union-skills
-```
-
-It needs the `flyte` CLI signed in to your Union.ai organization; the MCP servers from the
-`union` plugin are optional. For a harness without plugins, copy
-`plugins/automation-companion/skills/union-automation-companion` into its skills directory.
 
 ### Codex
 
@@ -172,8 +154,6 @@ copy-paste stay consistent.
 
 ```
 plugins/union/            the single source of truth — manifests, .mcp.json, skills/
-plugins/automation-companion/
-                          separate plugin installed on its own; not packaged or tested here
 packaging/                generates the PyPI and npm trees from it
   templates/cli.py        the Python installer CLI  } two implementations of one
   templates/cli.mjs       the Node installer CLI     } contract; verify.py diffs them
