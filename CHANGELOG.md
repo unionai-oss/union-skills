@@ -12,8 +12,7 @@ changed between versions — write these entries for them.
 
 ### Added
 
-- New `automation-companion` plugin, installed on its own, with one skill,
-  `union-automation-companion`, for people moving automations from
+- New `union-automation-companion` skill for people moving automations from
   Automation Anywhere, Power Automate or Copilot Studio to Union.ai. It talks in
   their tool's words and builds with Flyte 2 only when explicitly asked.
 
