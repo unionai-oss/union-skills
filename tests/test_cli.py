@@ -46,6 +46,9 @@ def test_reference_pages_and_scripts_survive_packaging(cli):
     root = cli.plugin_root()
     assert (root / "skills" / "union-provision-aws" / "references" / "teardown.md").is_file()
     assert (root / "skills" / "union-debug-cluster" / "scripts" / "collect.sh").is_file()
+    templates = root / "skills" / "union-dashboards" / "templates"
+    assert (templates / "scheme" / ".streamlit" / "config.toml").is_file()
+    assert (templates / "tools" / "publish_scheme.py").is_file()
 
 
 # ------------------------------------------------------------------- install

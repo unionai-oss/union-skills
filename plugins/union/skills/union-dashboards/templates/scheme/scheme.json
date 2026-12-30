@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "default",
+  "version": "",
+  "description": "Framework defaults: no colours, fonts or layout of its own",
+  "sources": [],
+  "colors": {
+    "primary": "",
+    "background": "",
+    "surface": "",
+    "text": "",
+    "good": "",
+    "neutral": "",
+    "bad": "",
+    "series": [],
+    "dark": {}
+  },
+  "numbers": {
+    "locale": "en-US",
+    "currency": "",
+    "card_decimals": 0,
+    "chart_decimals": 1,
+    "percent_decimals": 1,
+    "abbreviate_from": 10000
+  },
+  "layout": {
+    "max_cards_per_row": 4,
+    "filters": "sidebar"
+  },
+  "text": {
+    "font": "",
+    "title_case": "sentence"
+  },
+  "footer": {
+    "show_source": true,
+    "show_updated_at": true,
+    "show_started_from": true
+  }
+}
