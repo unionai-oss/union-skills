@@ -1,0 +1,20 @@
+# Streamlit theme for this scheme. Empty keys fall back to Streamlit's defaults.
+# Written from scheme.json; keep the two in step.
+
+[theme]
+# primaryColor = "#118DFF"
+# backgroundColor = "#FFFFFF"
+# secondaryBackgroundColor = "#F3F2F1"
+# textColor = "#252423"
+# font = "sans-serif"
+# greenColor = "#1AAB40"      # good
+# orangeColor = "#D9B300"     # neutral
+# redColor = "#D64554"        # bad
+# chartCategoricalColors = ["#118DFF", "#12239E", "#E66C37"]
+
+# Present only when the scheme defines a dark variant.
+# [theme.dark]
+# primaryColor = "#5FB2FF"
+# backgroundColor = "#1B1A19"
+# secondaryBackgroundColor = "#252423"
+# textColor = "#F3F2F1"

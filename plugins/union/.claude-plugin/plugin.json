@@ -4,5 +4,13 @@
   "version": "0.1.0",
   "author": {
     "name": "unionai-oss"
+  },
+  "userConfig": {
+    "default_framework": {
+      "type": "string",
+      "title": "Default dashboard framework",
+      "description": "Framework union-dashboards uses when a request names none. Only streamlit is tested on Union today.",
+      "default": "streamlit"
+    }
   }
 }

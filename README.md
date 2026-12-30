@@ -11,7 +11,8 @@ debug, and the remote control-plane objects.
 
 [`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) is
 for people moving automations from Automation Anywhere, Power Automate or Copilot Studio to
-Union.ai.
+Union.ai, and [`union-dashboards`](plugins/union/skills/union-dashboards/SKILL.md) for people
+designing dashboards on Union.ai who know Power BI.
 
 ```bash
 uvx union-skills install        # copy the skills into whichever harness you use
@@ -55,6 +56,7 @@ around that — clipboard straight to a file, contents never rendered — and sa
 | [`union-connect-cluster`](plugins/union/skills/union-connect-cluster/SKILL.md) | Create the cluster pool, register the cluster, install the `dp-agent` Helm release, and wait while Union.ai installs the data plane through it. |
 | [`union-debug-cluster`](plugins/union/skills/union-debug-cluster/SKILL.md) | Diagnose a cluster that is unhealthy or stuck: agent not connecting, data plane never arriving, IRSA trust mismatches, S3/ECR denials, Auto Mode not scheduling, Metrics Server collisions, missing bucket CORS. Ships a read-only snapshot script. |
 | [`union-sdk-plugin`](plugins/union/skills/union-sdk-plugin/SKILL.md) | Author workflows with the Union SDK plugin, `flyteplugins.union`: persistent mountable Volumes, artifact factories, run forking and ssh-into-task debug, and remote control-plane objects (API keys, clusters, queues, metrics, system logs). |
+| [`union-dashboards`](plugins/union/skills/union-dashboards/SKILL.md) | Dashboards on Union.ai for people who know Power BI. An optional design scheme (from a Power BI theme JSON, a description, screenshots or a brand guide) is published once and shown as an app in Union; each dashboard starts from a scheme or from Streamlit's defaults and is then its own code, deployed as a Streamlit app reading data where it already lives. Talks first; publishes or deploys nothing until told. |
 | [`union-automation-companion`](plugins/union/skills/union-automation-companion/SKILL.md) | For people who know automation from Automation Anywhere, Power Automate or Copilot Studio (or from no tool). They describe a bot, flow or agent in their tool's words; it says what that is on Union.ai, what changes and what has no counterpart, and keeps a sketch of the automation. It writes and runs nothing until they ask for it to be built, then builds with Flyte 2 and reports back in their words. |
 
 Reference pages that skills link to at runtime:
